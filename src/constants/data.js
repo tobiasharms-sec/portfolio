@@ -36,6 +36,18 @@ export const SKILLS = [
 
 export const PROJECTS = [
   {
+    title: "FortiGate MCP Server",
+    description: "A read-only Model Context Protocol server for querying FortiGate devices through the FortiOS REST API. It includes tools for device status, interfaces, routes, DHCP leases, firewall policies, address objects, VPN tunnels, and logs.",
+    tech: ["Python", "FortiOS REST API", "MCP", "Read-only"],
+    github: "https://github.com/tobiasharms-sec/fortigate-mcp",
+    demo: "https://github.com/tobiasharms-sec/fortigate-mcp#readme",
+    icon: Shield,
+    status: "ACTIVE",
+    type: "READ-ONLY MCP SERVER",
+    version: "v1.0",
+    impact: "Read-only FortiGate queries"
+  },
+  {
     title: "Vectra Health Check Utility",
     description: "A comprehensive Python utility for monitoring and reporting on Vectra cybersecurity platform health status. This tool provides detailed insights into system performance, integrations, and operational status through the Vectra API.",
     tech: ["Python", "Vectra API", "Health Monitoring", "System Analytics"],

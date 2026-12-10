@@ -7,7 +7,7 @@ const Projects = () => (
     <section className="page-intro section-wrap">
       <p className="eyebrow">Projects</p>
       <h1>Small tools for practical security work.</h1>
-      <p>A few personal projects built to make common platform checks and data exports easier to run.</p>
+      <p>A few tools for working with security platforms: a read-only FortiGate MCP server, plus utilities for Vectra platform checks and host exports.</p>
     </section>
     <section className="page-section section-wrap" aria-label="Selected projects">
       <div className="project-detail-list">{PROJECTS.map(({ title, description, tech, github, icon: Icon }, index) => <article className="project-detail" key={title}>
