@@ -1,159 +1,85 @@
-import React, { useMemo } from 'react';
+import React from 'react';
+import { ArrowRight, ArrowUpRight, Mail, MapPin } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { Terminal, ArrowRight, Linkedin, Lock } from 'lucide-react';
-import TerminalTyping from '../components/TerminalTyping';
-import { SKILLS } from '../constants/data';
+import { CERTIFICATIONS, PROJECTS } from '../constants/data';
 
-const Home = () => {
-  const stats = useMemo(() => [
-    { value: 'SMB→ENT', label: 'Full Spectrum', sublabel: 'All Market Segments', color: 'green' },
-    { value: '7+', label: 'Years Pre-Sales', sublabel: 'Cybersecurity Focus', color: 'blue' },
-    { value: 'Hybrid', label: 'Architecture', sublabel: 'Cloud + On-Prem Expert', color: 'red' }
-  ], []);
+const focusAreas = [
+  { number: '01', title: 'Security solutions', detail: 'Network security, detection and response, and security architecture.' },
+  { number: '02', title: 'Technical evaluation', detail: 'Practical discovery, demonstrations, and proof-of-value work.' },
+  { number: '03', title: 'Customer conversations', detail: 'Clear technical guidance for practitioners and security leaders.' }
+];
 
-  return (
-    <div className="min-h-screen bg-black relative overflow-hidden">
-      <div className="relative z-10 pt-16 pb-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Hero Section */}
-          <div className="text-center py-20">
-            {/* Terminal Window */}
-            <div className="max-w-4xl mx-auto mb-12">
-              <div className="bg-gray-900 border border-green-500/30 rounded-lg shadow-2xl">
-                <div className="flex items-center justify-between px-4 py-2 bg-gray-800 rounded-t-lg border-b border-green-500/30">
-                  <div className="flex space-x-2">
-                    <div className="w-3 h-3 bg-red-500 rounded-full" />
-                    <div className="w-3 h-3 bg-yellow-500 rounded-full" />
-                    <div className="w-3 h-3 bg-green-500 rounded-full" />
-                  </div>
-                  <span className="text-green-400 text-sm font-mono">terminal@tobias-harms</span>
-                  <div />
-                </div>
-                <div className="p-6 font-mono text-left">
-                  <div className="text-green-400 mb-2">
-                    <span className="text-gray-500">$</span> whoami
-                  </div>
-                  <div className="text-white mb-4">
-                    <TerminalTyping text="Senior Sales Engineer - Cybersecurity @ Vectra AI" speed={30} />
-                  </div>
-                  <div className="text-green-400 mb-2">
-                    <span className="text-gray-500">$</span> cat /etc/specialization
-                  </div>
-                  <div className="text-white mb-4">
-                    <TerminalTyping text="Hybrid/Cloud Security | Pre-Sales Strategy | XDR/NDR/CDR | AI-Driven Threat Detection" speed={25} />
-                  </div>
-                  <div className="text-green-400 mb-2">
-                    <span className="text-gray-500">$</span> grep -i achievements /var/log/success
-                  </div>
-                  <div className="text-white">
-                    <TerminalTyping text="90%+ POV Win Rate | OSCP & CRTO | Cloud & AI Security Expert" speed={20} />
-                  </div>
-                </div>
-              </div>
-            </div>
+const Home = () => (
+  <main id="top" className="site-main">
+    <section className="home-hero section-wrap" aria-labelledby="home-title">
+      <div className="home-hero-copy">
+        <p className="eyebrow">Cybersecurity · Sales Engineering</p>
+        <h1 id="home-title">Tobias Harms</h1>
+        <p className="hero-role">Sales Engineer, Majors <span>at</span> Fortinet</p>
+        <p className="hero-summary">I work with major accounts on cybersecurity—bringing technical depth to customer conversations, evaluations, and solution design.</p>
+        <div className="hero-location"><MapPin size={16} aria-hidden="true" /> Fort Lauderdale, Florida</div>
+        <div className="hero-actions">
+          <a className="button button-primary" href="mailto:harms.tobias89@gmail.com">Get in touch <Mail size={16} /></a>
+          <a className="button button-secondary" href="https://www.linkedin.com/in/tobiasharms" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={15} /></a>
+        </div>
+      </div>
+      <figure className="portrait-feature">
+        <div className="portrait-frame">
+          <img src="/images/tobias-harms.jpg" alt="Tobias Harms in a dark blazer and light blue shirt" width="1200" height="1680" fetchPriority="high" />
+        </div>
+        <figcaption>
+          <span className="portrait-caption-rule" aria-hidden="true" />
+          <span><strong>Fort Lauderdale, Florida</strong><small>Originally from Germany · based in South Florida</small></span>
+        </figcaption>
+      </figure>
+    </section>
 
-            <h1 className="text-5xl md:text-7xl font-bold text-white mb-6">
-              <span className="text-green-400">TOBIAS</span> HARMS
-            </h1>
-            
-            <p className="text-xl text-gray-300 mb-8 max-w-3xl mx-auto leading-relaxed">
-              Cybersecurity <span className="text-green-400 font-semibold">Sales Engineer</span> with 7+ years driving 
-              <span className="text-blue-400 font-semibold"> enterprise security transformations</span>. 
-              Specializing in <span className="text-red-400 font-semibold">XDR/NDR/CDR solutions</span>, 
-              POV execution, and bridging technical complexity with business value.
-              <span className="text-sm text-gray-400 font-mono mt-2 block">
-                From Germany to Miami • Multilingual: <span className="text-green-400">DE</span> | <span className="text-blue-400">EN</span> | <span className="text-yellow-400">ES</span>
-              </span>
-            </p>
-            
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-4">
-              <Link to="/projects" className="bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-black px-8 py-4 rounded-lg font-bold transition-all duration-300 flex items-center gap-2 shadow-lg shadow-green-500/25">
-                <Terminal className="w-5 h-5" />
-                EXPLORE SOLUTIONS
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              <a 
-                href="https://linkedin.com/in/tobiasharms"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="border-2 border-green-500 text-green-400 hover:bg-green-500/10 px-8 py-4 rounded-lg font-bold transition-all duration-300 flex items-center gap-2"
-              >
-                <Linkedin className="w-4 h-4" />
-                VIEW PROFILE
-              </a>
-            </div>
-            
-            <div className="text-sm text-gray-400 font-mono">
-              Sr. Security Engineer at Vectra AI • Open to technical partnerships & speaking engagements
-            </div>
+    <section className="intro-section section-wrap" aria-labelledby="intro-title">
+      <div className="section-kicker"><p>What I do</p></div>
+      <div className="intro-content">
+        <h2 id="intro-title">I like the point where security gets practical.</h2>
+        <p>A good conversation starts with the environment a team actually has. I work through the technical details, help validate options, and turn what we learn into a clear next step.</p>
+        <div className="focus-grid">{focusAreas.map(({ number, title, detail }) => <article className="focus-item" key={number}><span>{number}</span><h3>{title}</h3><p>{detail}</p></article>)}</div>
+      </div>
+    </section>
+
+    <section className="experience-section" id="experience" aria-labelledby="experience-title">
+      <div className="section-wrap experience-wrap">
+        <div className="section-kicker"><p>Experience</p></div>
+        <div className="experience-content">
+          <div className="section-heading"><div><p className="eyebrow">A few chapters so far</p><h2 id="experience-title">Security work in<br />the US and Europe.</h2></div><Link className="text-link" to="/about">Full background <ArrowRight size={16} /></Link></div>
+          <div className="experience-list">
+            <article className="experience-row"><time>Nov 2025 — present</time><div><h3>Sales Engineer, Majors</h3><p className="experience-company">Fortinet · Fort Lauderdale, Florida</p><p>Working with major accounts on cybersecurity solutions and technical evaluations.</p></div></article>
+            <article className="experience-row"><time>Aug 2022 — 2025</time><div><h3>Senior Sales Engineer</h3><p className="experience-company">Vectra AI · South Florida</p><p>Led presales engagements across Florida, North Carolina, and the Caribbean, focused on security outcomes and technical validation.</p></div></article>
+            <article className="experience-row"><time>2020 — 2022</time><div><h3>Systems Engineer</h3><p className="experience-company">Fortinet · Frankfurt, Germany</p><p>Customer-facing work across next-generation firewall and SD-WAN solutions.</p></div></article>
+            <article className="experience-row"><time>2018 — 2020</time><div><h3>Systems Engineer</h3><p className="experience-company">Cisco Systems · Frankfurt, Germany</p><p>Enterprise networking, zero-trust access, and SASE architecture.</p></div></article>
           </div>
         </div>
       </div>
+    </section>
 
-      {/* Skills Section */}
-      <div className="relative z-10 py-20 bg-gradient-to-b from-transparent to-gray-900/50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-4xl font-bold text-center text-white mb-4 font-mono">
-            <span className="text-green-400">&gt;</span> CORE.CAPABILITIES
-          </h2>
-          <p className="text-center text-gray-400 mb-16 font-mono">[ SALES ENGINEERING EXPERTISE MATRIX ]</p>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {SKILLS.map(({ name, icon: Icon, technologies, color }) => (
-              <div key={name} className="group relative bg-gray-900/50 border border-green-500/30 p-6 rounded-lg hover:border-green-500/60 transition-all duration-300 hover:shadow-lg hover:shadow-green-500/10 backdrop-blur-sm">
-                <div className={`text-green-400 mb-4 p-3 rounded-lg bg-gradient-to-br ${color} bg-opacity-10`}>
-                  <Icon className="w-8 h-8" />
-                </div>
-                <h3 className="text-xl font-bold text-white mb-3 font-mono">{name}</h3>
-                <ul className="space-y-2">
-                  {technologies.map((tech) => (
-                    <li key={tech} className="text-gray-300 flex items-center gap-2 text-sm">
-                      <span className="text-green-400 font-mono">&gt;</span>
-                      {tech}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
+    <section className="projects-section section-wrap" id="projects" aria-labelledby="projects-title">
+      <div className="section-kicker"><p>Projects</p></div>
+      <div className="projects-content">
+        <div className="section-heading"><div><p className="eyebrow">A few things I’ve built</p><h2 id="projects-title">Practical tools for<br />security work.</h2></div><Link className="text-link" to="/projects">All projects <ArrowRight size={16} /></Link></div>
+        <div className="home-project-list">{PROJECTS.slice(0, 2).map((project, index) => { const Icon = project.icon; return <article className="home-project" key={project.title}><span className="home-project-num">0{index + 1}</span><span className="home-project-icon"><Icon size={20} aria-hidden="true" /></span><div><h3>{project.title}</h3><p>{project.description}</p><ul className="tag-list">{project.tech.slice(0, 3).map((tag) => <li key={tag}>{tag}</li>)}</ul></div><a className="project-link" href={project.github} target="_blank" rel="noreferrer" aria-label={`View ${project.title} on GitHub`}><ArrowUpRight size={18} /></a></article>; })}</div>
       </div>
+    </section>
 
-      {/* Stats Section */}
-      <div className="relative z-10 py-20">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {stats.map(({ value, label, sublabel, color }) => (
-              <div key={label} className={`text-center p-6 bg-gray-900/30 border border-${color}-500/30 rounded-lg backdrop-blur-sm`}>
-                <div className={`text-4xl font-bold text-${color}-400 mb-2 font-mono`}>{value}</div>
-                <div className="text-gray-300 font-mono">{label}</div>
-                <div className="text-sm text-gray-500 mt-2">{sublabel}</div>
-              </div>
-            ))}
-          </div>
-        </div>
+    <section className="background-section" aria-labelledby="background-title">
+      <div className="section-wrap background-wrap">
+        <div className="section-kicker"><p>Outside the job title</p></div>
+        <div className="background-content"><p className="eyebrow">A little personal context</p><h2 id="background-title">Germany was home first.<br /><span>Now it’s South Florida.</span></h2><p>I grew up in Germany and moved to South Florida in 2024. That change made working across cultures part of everyday life—and gave me a new place to call home.</p><p className="language-line">German <i /> English <i /> Spanish</p></div>
       </div>
+    </section>
 
-      {/* CTA Section */}
-      <div className="relative z-10 py-20">
-        <div className="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
-          <div className="bg-gradient-to-r from-gray-900/50 to-black/50 border border-green-500/30 rounded-xl p-12 backdrop-blur-sm">
-            <h2 className="text-4xl font-bold text-white mb-6 font-mono">
-              <span className="text-green-400">&gt;</span> ESTABLISH.CONNECTION
-            </h2>
-            <p className="text-lg text-gray-300 mb-8 font-mono">
-              [POV_COLLABORATION] || [TECHNICAL_PARTNERSHIPS] || [SECURITY_ADVISORY]
-            </p>
-            <Link to="/contact" className="inline-flex items-center gap-3 bg-green-500 hover:bg-green-600 text-black px-8 py-4 rounded-lg font-bold transition-all duration-300 shadow-lg shadow-green-500/25">
-              <Lock className="w-5 h-5" />
-              INITIATE CONTACT
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-};
+    <section className="credentials-section section-wrap" aria-labelledby="credentials-title">
+      <div className="section-kicker"><p>Education & certifications</p></div>
+      <div className="credentials-content"><div className="section-heading"><div><p className="eyebrow">Learning, ongoing</p><h2 id="credentials-title">Training and<br />formal study.</h2></div><Link className="text-link" to="/about">More about me <ArrowRight size={16} /></Link></div><div className="credential-list">{CERTIFICATIONS.map(({ title, org, year }) => <div className="credential" key={title}><div><strong>{title}</strong><span>{org}</span></div><time>{year}</time></div>)}</div></div>
+    </section>
+
+    <section className="contact-section" id="contact"><div className="section-wrap contact-wrap"><div><p className="eyebrow">Contact</p><h2>Thanks for stopping by.</h2><p>I’m always glad to hear from people working on interesting security problems.</p></div><div className="contact-actions"><a className="button button-primary" href="mailto:harms.tobias89@gmail.com">Email Tobias <ArrowUpRight size={16} /></a><Link className="button button-secondary" to="/contact">More ways to connect <ArrowRight size={16} /></Link></div></div></section>
+  </main>
+);
 
 export default Home;

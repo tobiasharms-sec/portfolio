@@ -29,7 +29,7 @@ export const SKILLS = [
   { 
     name: 'Technical Expertise', 
     icon: Terminal, 
-    technologies: ['AWS/Azure/GCP', 'Network Architecture', 'OSCP/CRTO Certified', 'Detection Engineering'],
+    technologies: ['AWS/Azure/GCP', 'Network Architecture', 'NSE 4, NSE 7 & OSCP', 'Detection Engineering'],
     color: 'from-red-500 to-red-700'
   }
 ];
@@ -61,10 +61,10 @@ export const PROJECTS = [
   },
   {
     title: "Cybersecurity Portfolio Website",
-    description: "Modern cybersecurity-focused portfolio website built with React and Tailwind CSS. Features containerized deployment with Docker, AWS hosting, and automated CI/CD pipeline for continuous deployment.",
-    tech: ["React", "Tailwind CSS", "Docker", "AWS", "GitHub Actions"],
+    description: "Personal portfolio built with React and hosted on AWS Amplify, with the source maintained in GitHub.",
+    tech: ["React", "Vite", "AWS Amplify", "GitHub"],
     github: "https://github.com/tobiasharms-sec/portfolio",
-    demo: "https://tobiasharms.com",
+    demo: "https://tobiasharms.org",
     icon: Code,
     status: "ACTIVE",
     type: "WEB APPLICATION",
@@ -75,7 +75,8 @@ export const PROJECTS = [
 
 export const CERTIFICATIONS = [
   { title: 'OSCP - Offensive Security Certified Professional', org: 'Offensive Security', year: '2023', color: 'red' },
-  { title: 'CRTO - Certified Red Team Operator', org: 'Zero-Point Security', year: '2024', color: 'red' },
+  { title: 'NSE 7 - FortiSASE Enterprise Administrator', org: 'Fortinet', year: '2026', color: 'green' },
+  { title: 'NSE 4 - Network Security Expert: Certified Professional', org: 'Fortinet', year: '2026', color: 'green' },
   { title: 'Master of Science - Information Systems', org: 'NOVA IMS & University of Ljubljana', year: '2018', color: 'blue' },
   { title: 'Bachelor of Science - Business Informatics', org: 'Dresden University', year: '2016', color: 'green' }
 ];

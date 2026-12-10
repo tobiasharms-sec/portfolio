@@ -1,61 +1,33 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
-import { NAV_LINKS } from '../constants/data';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
+
+const links = [
+  { path: '/about', label: 'About' },
+  { path: '/projects', label: 'Projects' },
+  { path: '/contact', label: 'Contact' }
+];
 
 const Navigation = () => {
-  const [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = React.useState(false);
   const location = useLocation();
 
   return (
-    <nav className="fixed top-0 w-full bg-black/90 backdrop-blur-md border-b border-green-500/30 z-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          <Link to="/" className="text-2xl font-bold text-green-400 font-mono">
-            &gt; TOBIAS.HARMS
-          </Link>
-
-          <div className="hidden md:flex items-center space-x-8">
-            {NAV_LINKS.map(({ path, label, icon: Icon }) => (
-              <Link
-                key={path}
-                to={path}
-                className={`flex items-center gap-2 text-sm font-mono transition-colors ${
-                  location.pathname === path ? 'text-green-400 border-b border-green-400' : 'text-gray-300 hover:text-green-400'
-                }`}
-              >
-                <Icon className="w-4 h-4" />
-                {label}
-              </Link>
-            ))}
-          </div>
-
-          <div className="md:hidden">
-            <button onClick={() => setIsOpen(!isOpen)} className="p-2 rounded-lg bg-gray-900 border border-green-500/30 text-green-400">
-              {isOpen ? <X size={20} /> : <Menu size={20} />}
-            </button>
-          </div>
+    <header className="site-header">
+      <nav className="nav-wrap section-wrap" aria-label="Main navigation">
+        <Link to="/" className="brand" onClick={() => setIsOpen(false)}>
+          <span className="brand-mark" aria-hidden="true">TH</span>
+          <span>Tobias Harms<small>Cybersecurity · Fort Lauderdale</small></span>
+        </Link>
+        <div className={`nav-links ${isOpen ? 'nav-links-open' : ''}`}>
+          {links.map(({ path, label }) => <Link key={path} to={path} onClick={() => setIsOpen(false)} aria-current={location.pathname === path ? 'page' : undefined}>{label}</Link>)}
+          <a className="nav-contact" href="mailto:harms.tobias89@gmail.com">Email <ArrowUpRight size={15} /></a>
         </div>
-
-        {isOpen && (
-          <div className="md:hidden py-4 border-t border-green-500/30 bg-black/95">
-            {NAV_LINKS.map(({ path, label, icon: Icon }) => (
-              <Link
-                key={path}
-                to={path}
-                onClick={() => setIsOpen(false)}
-                className={`flex items-center gap-2 py-2 text-sm font-mono ${
-                  location.pathname === path ? 'text-green-400' : 'text-gray-300'
-                }`}
-              >
-                <Icon className="w-4 h-4" />
-                {label}
-              </Link>
-            ))}
-          </div>
-        )}
-      </div>
-    </nav>
+        <button className="nav-toggle" type="button" onClick={() => setIsOpen((open) => !open)} aria-label={isOpen ? 'Close menu' : 'Open menu'} aria-expanded={isOpen}>
+          {isOpen ? <X size={20} /> : <Menu size={20} />}
+        </button>
+      </nav>
+    </header>
   );
 };
 

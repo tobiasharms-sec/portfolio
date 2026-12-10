@@ -9,7 +9,7 @@ import Contact from './pages/Contact';
 
 const App = () => (
   <Router>
-    <div className="min-h-screen bg-black text-white transition-colors">
+    <div className="app-shell">
       <Navigation />
       <Routes>
         <Route path="/" element={<Home />} />
